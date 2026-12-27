@@ -2,8 +2,6 @@
 
 magpie provider 插件，对接 [NyroAPI（sapi.nyro.lol）](https://sapi.nyro.lol/keys)。Sub2API 架构的 OpenAI 兼容网关。
 
-> 本仓库是 NyroAPI 插件 v0.3.0 的公开发布仓库：<https://github.com/Amer0728/magpie-plugin-nyro> 。Fork 自上游 [KerwinZheung/magpie-plugin-nyro](https://github.com/KerwinZheung/magpie-plugin-nyro)（保留上游归属；本版本新增人工验证入口、余额走势与今日已用）。
-
 ## 功能
 
 - **邮箱密码登录**：用邮箱和密码换面板 JWT；是否出现验证码或官方验证由站点当时行为决定（本插件不保证始终无需验证码，遇官方验证请按页面提示人工处理）。
@@ -82,10 +80,8 @@ magpie model spec "nyro/MODEL_ID"
 
 ## 安装
 
-从本仓库安装（GitHub）：
-
 ```bash
-magpie plugin add github:Amer0728/magpie-plugin-nyro
+magpie plugin add github:KerwinZheung/magpie-plugin-nyro
 ```
 
 登录按需执行（已有登录态可跳过）：
@@ -94,7 +90,7 @@ magpie plugin add github:Amer0728/magpie-plugin-nyro
 magpie plugin login nyro
 ```
 
-也可在 Magpie「插件 → Add a plugin / 添加插件」中**手工选择同时包含 `package.json` 和 `index.mjs` 的插件目录**（例如本仓库根目录，或解压后的 `magpie-plugin-nyro/` 文件夹）；不要选择交付包外层目录（外层不含 `package.json` 与 `index.mjs`）。安装/重载按 Magpie 提示手动执行。
+也可在 Magpie「插件 → Add a plugin / 添加插件」中**手工选择同时包含 `package.json` 和 `index.mjs` 的插件目录**。安装/重载按 Magpie 提示手动执行。
 
 ## 签到开关
 
@@ -113,7 +109,7 @@ magpie plugin login nyro
 
 ## 已知限制 / 未验证
 
-- 本仓库的验证为离线模块级 + 入口级测试（最新全量回归 **107 项全部通过**，2026-12-27 复核）+ 固定版本 Magpie（v0.1.7829）上游源码核对；**未运行真实 Magpie 二进制/GUI**，卡片按钮在真实界面的视觉位置、底部状态条时长、曲线选择器 Off/历史视图/多账户展开行为未截图实测。
+- 离线验证可复现：在插件目录运行 `node --test test/checkin.test.mjs test/usage.test.mjs test/integration.test.mjs`（Node 24；使用模拟 fetch 与模拟 opener，不访问真实接口、不打开浏览器），并对照固定版本 Magpie（v0.1.7829）上游源码；以上仅为离线边界，**未运行真实 Magpie 二进制/GUI**，卡片按钮在真实界面的视觉位置、底部状态条时长、曲线选择器 Off/历史视图/多账户展开行为未截图实测。
 - 未发真实 API 请求；真实 Nyro 的 Cloudflare 响应特征与真实用量接口字段来自公开 Sub2API 源码/契约推断，未在线抓包验证。
 - 未执行 Go 宿主测试（环境无 Go）；旧版 Magpie 的逐版本降级行为按文档推断，未逐版本实测。
 - 自动打开系统浏览器为插件兜底能力，未在真实桌面/无桌面环境验证。
